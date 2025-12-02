@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تاریخ ایران | نسخهٔ 3.0 — آری ماند</title>
+  <meta name="description" content="دانش‌نامه تک‌فایل حرفه‌ای تاریخ ایران: روایت‌های دوره‌ها، تایم‌لاین، نمودارها، واژه‌نامه، گالری واقعی، منابع و نقشهٔ SVG تعاملی با پن/زوم و خوشه‌بندی." />
+  <meta name="theme-color" content="#10131f" />
+  <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
+  <style>
+    /* ======= Brand (Ari Mand) ======= */
+    :root{
+      --brand:#e8b75a; --brand-2:#2fc2a5; --brand-ink:#10131f;
+
+      --bg:#0e1220; --surface:#171c2d; --text:#e8ecf6; --muted:#9aa3b5;
+      --primary:var(--brand); --accent:var(--brand-2); --border:#283249; --card:#111729; --danger:#e07272;
+      --shadow: 0 14px 34px rgba(0,0,0,.35);
+      --radius: 16px; --radius-sm: 10px; --radius-lg: 22px;
+      --font-ui:"Vazirmatn","IRANSans","Noto Naskh Arabic",system-ui,sans-serif;
+      --font-serif:"Noto Naskh Arabic",serif;
+    }
+    [data-theme="light"]{
+      --bg:#f7f8fc; --surface:#ffffff; --text:#1f2430; --muted:#566176;
+      --primary:#8c6628; --accent:#0aa184; --border:#e6e8ee; --card:#ffffff;
+      --shadow: 0 12px 26px rgba(16,22,34,.12);
+    }
+
+    html,body{height:100%}
+    body{margin:0; background:var(--bg); color:var(--text); font-family:var(--font-ui); line-height:1.9}
+    a{color:var(--accent); text-decoration:none} a:hover{color:#22b494}
+    img{max-width:100%; border-radius:var(--radius-sm)}
+    ::selection{background:rgba(47,194,165,.18)}
+    .container{width:min(1200px,92vw); margin:0 auto}
+    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0}
+
+    /* Header */
+    header{position:sticky; top:0; backdrop-filter:saturate(180%) blur(10px);
+      background: color-mix(in oklab, var(--surface) 72%, transparent);
+      border-bottom:1px solid var(--border); z-index:1000;
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 0}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.3px}
+    .logo{width:42px; height:42px; border-radius:12px; display:grid; place-items:center;
+      background: radial-gradient(110px circle at 42% 32%, #2a4b5a 0%, #121728 40%, #0e1220 75%);
+      border:1px solid var(--border); box-shadow:var(--shadow);
+    }
+    .btn{border:1px solid var(--border); color:var(--text); background:var(--surface);
+      padding:10px 14px; border-radius:12px; cursor:pointer; transition:.2s ease}
+    .btn:hover{transform:translateY(-1px); border-color: color-mix(in oklab, var(--border) 60%, var(--accent))}
+    .btn.primary{background: linear-gradient(180deg, color-mix(in oklab, var(--primary) 45%, #fff), var(--primary)); color:var(--brand-ink); border:none}
+    .btn.ghost{background:transparent}
+
+    /* Hero */
+    .hero{padding:26px 0 16px; position:relative; overflow:hidden}
+    .hero-bg{position:absolute; inset:-2px; z-index:-1;
+      background:
+        radial-gradient(820px 520px at 80% 10%, rgba(47,194,165,.16), transparent 60%),
+        radial-gradient(980px 640px at 10% 30%, rgba(232,183,90,.14), transparent 65%),
+        radial-gradient(1200px 700px at 50% 95%, rgba(166,173,187,.12), transparent 70%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,0));
+    }
+    .hero-grid{display:grid; grid-template-columns:1.25fr .9fr; gap:24px; align-items:center}
+    .hero h1{font-size:clamp(28px,5vw,46px); margin:0; line-height:1.28}
+    .subtitle{color:var(--muted); margin-top:8px}
+    .hero-card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:18px; box-shadow:var(--shadow)}
+    .toc{position:sticky; top:64px; background: color-mix(in oklab, var(--surface) 82%, transparent); border:1px solid var(--border); border-radius:12px; padding:10px; box-shadow:var(--shadow)}
+    .toc a{display:block; padding:6px 8px; border-radius:8px}
+    .toc a:hover{background: color-mix(in oklab, var(--surface) 80%, transparent)}
+
+    /* Sections */
+    section{padding:26px 0; border-top:1px dashed var(--border)}
+    .section-header{display:flex; align-items:end; justify-content:space-between; margin-bottom:14px}
+    .section-header h2{margin:0; font-size:clamp(20px,3.5vw,28px)}
+    .section-header .helper{color:var(--muted); font-size:.95rem}
+    .grid{display:grid; grid-template-columns: repeat(3,1fr); gap:14px}
+    @media (max-width:900px){ .hero-grid{grid-template-columns:1fr} .grid{grid-template-columns:1fr 1fr} }
+    @media (max-width:640px){ .grid{grid-template-columns:1fr} }
+    .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:14px; box-shadow:var(--shadow)}
+    .card h3{margin:0 0 6px 0; font-size:1.12rem}
+    .meta{color:var(--muted); font-size:.92rem}
+    .pill{display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border-radius:999px; border:1px solid var(--border); background: color-mix(in oklab, var(--surface) 82%, transparent); font-size:.92rem}
+
+    /* Timeline */
+    .timeline{display:grid; grid-template-columns: 120px 1fr; gap:12px; align-items:start}
+    .tick{color:var(--muted)}
+    .event{padding:10px 12px; border-radius:12px; background:var(--card); border:1px solid var(--border)}
+    .event strong{color:var(--primary)}
+    .range{display:flex; gap:8px; margin:10px 0}
+    .range input[type="range"]{width:200px}
+
+    /* Gallery */
+    .gallery{display:grid; grid-template-columns: repeat(4,1fr); gap:12px}
+    @media (max-width:900px){ .gallery{grid-template-columns: repeat(3,1fr)} }
+    @media (max-width:640px){ .gallery{grid-template-columns: repeat(2,1fr)} }
+    .gallery figure{margin:0}
+    .gallery figcaption{color:var(--muted); font-size:.9rem; margin-top:6px}
+    .credit{font-size:.82rem; color:var(--muted)}
+    .gallery img{aspect-ratio: 3/2; object-fit: cover}
+
+    /* Map */
+    .map{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:12px}
+    .legend{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+    .legend span{display:inline-flex; align-items:center; gap:6px}
+    .dot{width:10px; height:10px; border-radius:50%}
+    .map-controls{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+    .map-wrap{position:relative}
+    .tooltip{position:absolute; background: color-mix(in oklab, var(--surface) 92%, #000); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 10px; pointer-events:none; transform:translate(-50%,-120%); white-space:nowrap; font-size:.92rem}
+
+    /* Glossary */
+    .glossary{display:grid; grid-template-columns: repeat(2,1fr); gap:12px}
+    @media (max-width:800px){ .glossary{grid-template-columns:1fr} }
+    .term{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px}
+
+    /* Charts */
+    .chart{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px}
+    .chart svg{width:100%}
+
+    /* Footer & print */
+    footer{padding:24px 0; color:var(--muted); font-size:.95rem}
+    .footer-grid{display:grid; grid-template-columns:2fr 1fr 1fr; gap:16px}
+    @media (max-width:800px){ .footer-grid{grid-template-columns:1fr 1fr} }
+    @media (max-width:560px){ .footer-grid{grid-template-columns:1fr} }
+    @media print{
+      body{background:#fff; color:#000}
+      header, .hero-bg, .map, .gallery img{display:none}
+      .card, .pill{border-color:#ccc; box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="sr-only">پرش به محتوا</a>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav" role="navigation" aria-label="ناوبری اصلی">
+      <div class="brand">
+        <div class="logo" aria-label="لوگو">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2l4 4-4 4-4-4 4-4Z" fill="var(--primary)"/>
+            <path d="M12 14l4 4-4 4-4-4 4-4Z" fill="var(--accent)"/>
+            <circle cx="12" cy="12" r="2.7" fill="var(--primary)"/>
+          </svg>
+        </div>
+        <div>
+          <div style="font-size:1.06rem">دانش‌نامه زنده — آری ماند</div>
+          <div class="meta">تاریخ ایران | نسخهٔ 3.0</div>
+        </div>
+      </div>
+      <nav class="nav-actions">
+        <button class="btn ghost" id="themeBtn" aria-label="تغییر حالت">حالت تیره</button>
+        <a class="btn" href="#timeline">تایم‌لاین</a>
+        <a class="btn" href="#periods">دوره‌ها</a>
+        <a class="btn" href="#dynasties">دودمان‌ها</a>
+        <a class="btn" href="#stats">نمودارها</a>
+        <a class="btn" href="#culture">فرهنگ</a>
+        <a class="btn" href="#map">نقشه</a>
+        <a class="btn" href="#gallery">گالری</a>
+        <a class="btn" href="#glossary">واژه‌نامه</a>
+        <a class="btn" href="#sources">منابع</a>
+        <a class="btn primary" href="#about">دربارهٔ ما</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-grid">
+      <div>
+        <h1>تاریخ ایران؛ از دولت‌های کهن تا امروز—یک جهان در یک فایل</h1>
+        <p class="subtitle">سریع، دسترس‌پذیر، ماژولار و برندشده برای «آری ماند». روایت‌ها، نمودارها، نقشهٔ حرفه‌ای و گالری معتبر.</p>
+        <div class="filters" aria-label="فیلترها و جست‌وجو">
+          <input class="input" id="globalSearch" type="search" placeholder="جست‌وجوی دوره، رویداد، واژه…" aria-label="جست‌وجو" />
+          <button class="btn" id="clearGlobal">پاک‌سازی</button>
+        </div>
+        <div class="pill"><span>نسخه: 3.0</span><span class="meta">برند آری ماند | نقشهٔ SVG حرفه‌ای | نمودارها | واژه‌نامه پیشرفته</span></div>
+        <div class="meta">میانبرها: / جست‌وجو، t حالت تیره/روشن، ←/→ پیمایش تایم‌لاین</div>
+      </div>
+      <aside class="hero-card toc" aria-label="فهرست بخش‌ها">
+        <strong>فهرست سریع</strong>
+        <a href="#timeline">تایم‌لاین</a>
+        <a href="#periods">روایت دوره‌ها</a>
+        <a href="#dynasties">دودمان‌ها</a>
+        <a href="#stats">نمودارها</a>
+        <a href="#culture">فرهنگ و هنر</a>
+        <a href="#map">نقشه حرفه‌ای SVG</a>
+        <a href="#gallery">گالری واقعی</a>
+        <a href="#glossary">واژه‌نامه</a>
+        <a href="#sources">منابع</a>
+        <a href="#about">دربارهٔ ما</a>
+      </aside>
+    </div>
+  </section>
+
+  <main id="main">
+    <!-- Timeline -->
+    <section id="timeline">
+      <div class="container">
+        <div class="section-header">
+          <h2>تایم‌لاین وقایع کلیدی</h2>
+          <div class="helper">جست‌وجو + فیلتر + بازهٔ زمانی + پیمایش کیبورد</div>
+        </div>
+        <div class="filters">
+          <input class="input" id="searchInput" type="search" placeholder="فقط در رویدادها…" aria-label="جست‌وجوی رویداد" />
+          <select class="input" id="periodFilter" aria-label="فیلتر دوره">
+            <option value="">همه دوره‌ها</option>
+            <option value="باستان">باستان</option><option value="میانه">میانه</option>
+            <option value="اسلامی">اسلامی</option><option value="معاصر">معاصر</option>
+          </select>
+          <select class="input" id="dynastyFilter" aria-label="فیلتر دودمان">
+            <option value="">همه دودمان‌ها</option>
+          </select>
+          <div class="range">
+            <label>از: <input id="fromYear" type="range" min="-3000" max="2025" value="-3000"></label>
+            <label>تا: <input id="toYear" type="range" min="-3000" max="2025" value="2025"></label>
+            <button class="btn" id="resetRange">بازهٔ کامل</button>
+          </div>
+          <button class="btn" id="resetFilters">ریست فیلترها</button>
+        </div>
+        <div id="timelineList" class="timeline" role="list"></div>
+      </div>
+    </section>
+
+    <!-- Periods (compact useful summaries) -->
+    <section id="periods">
+      <div class="container">
+        <div class="section-header">
+          <h2>خلاصه‌های مفید همهٔ دوره‌ها</h2>
+          <div class="helper">تمرکز محوری + کلیدواژه‌ها برای مطالعهٔ جهت‌دار</div>
+        </div>
+        <div class="grid" id="periodGrid"></div>
+      </div>
+    </section>
+
+    <!-- Dynasties chart -->
+    <section id="dynasties">
+      <div class="container">
+        <div class="section-header">
+          <h2>نمودار دودمان‌ها و بازه‌های زمانی</h2>
+          <div class="helper">محور زمان خوانا + برچسب‌ها</div>
+        </div>
+        <div class="card">
+          <svg id="dynastyChart" viewBox="0 0 1200 340" aria-label="نمودار دودمان‌ها"></svg>
+          <div class="meta">محور افقی زمان از 3000 پ.م تا 2025 م (نمادین)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section id="stats">
+      <div class="container">
+        <div class="section-header">
+          <h2>نمودارهای آماری نمادین</h2>
+          <div class="helper">طول دودمان‌ها + تمرکز فرهنگی/سیاسی</div>
+        </div>
+        <div class="grid">
+          <div class="chart">
+            <h3>طول دودمان‌ها (سال)</h3>
+            <svg id="lengthChart" viewBox="0 0 800 300" aria-label="نمودار طول دودمان‌ها"></svg>
+          </div>
+          <div class="chart">
+            <h3>تمرکز فرهنگی/سیاسی در دوره‌ها</h3>
+            <svg id="focusChart" viewBox="0 0 800 300" aria-label="نمودار تمرکز فرهنگی/سیاسی"></svg>
+          </div>
+          <div class="card">
+            <h3>توضیح</h3>
+            <p class="meta">داده‌ها نمادین‌اند؛ برای پژوهش، JSON دقیق خود را جایگزین کنید.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Culture -->
+    <section id="culture">
+      <div class="container">
+        <div class="section-header">
+          <h2>فرهنگ، هنر و میراث</h2>
+          <div class="helper">معماری، ادب، هنرهای صناعی، دانش</div>
+        </div>
+        <div class="grid" id="cultureGrid"></div>
+      </div>
+    </section>
+
+    <!-- Map (Pro SVG) -->
+    <section id="map">
+      <div class="container">
+        <div class="section-header">
+          <h2>نقشهٔ حرفه‌ای SVG: پن/زوم + خوشه‌بندی + لایه‌ها</h2>
+          <div class="helper">فیلتر نوع نشانگر، جست‌وجو، تولتیپ زنده، کانون‌های میراث/فرهنگ/سیاست</div>
+        </div>
+        <div class="map card">
+          <div class="map-controls">
+            <select id="mapFilter" class="input" aria-label="فیلتر نوع نشانگر">
+              <option value="">همه نشانگرها</option>
+              <option value="سیاسی">سیاسی</option>
+              <option value="فرهنگی">فرهنگی</option>
+              <option value="میراث">میراث</option>
+            </select>
+            <input id="mapSearch" class="input" placeholder="جست‌وجوی مکان…" aria-label="جست‌وجوی مکان">
+            <label class="pill"><input type="checkbox" id="layerPolitical"> سیاسی</label>
+            <label class="pill"><input type="checkbox" id="layerCultural" checked> فرهنگی</label>
+            <label class="pill"><input type="checkbox" id="layerHeritage" checked> میراث</label>
+            <button class="btn" id="resetMap">ریست نقشه</button>
+          </div>
+          <div class="map-wrap" id="mapWrap" style="height:460px">
+            <svg id="iranMap" viewBox="0 0 800 400" aria-label="نقشه ایران" style="width:100%; height:100%; border-radius:12px">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#274b5a"/>
+                  <stop offset="100%" stop-color="#111628"/>
+                </linearGradient>
+              </defs>
+              <g id="scene">
+                <path d="M200 180 C220 120, 310 90, 370 120 C420 150, 500 140, 560 180 C600 210, 620 260, 580 290 C530 330, 440 320, 360 300 C300 285, 230 260, 200 220 Z"
+                  fill="url(#g1)" stroke="#2fc2a5" stroke-width="2"/>
+                <g id="markers"></g>
+              </g>
+            </svg>
+            <div id="tooltip" class="tooltip" style="display:none"></div>
+          </div>
+          <div class="legend">
+            <span><span class="dot" style="background:#e8b75a"></span>سیاسی</span>
+            <span><span class="dot" style="background:#2fc2a5"></span>فرهنگی</span>
+            <span><span class="dot" style="background:#e07272"></span>میراث</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+      <div class="container">
+        <div class="section-header">
+          <h2>گالری واقعی آثار و یادمان‌ها</h2>
+          <div class="helper">تصاویر معتبر با ذکر مجوز</div>
+        </div>
+        <div class="gallery" id="galleryGrid" aria-label="گالری تصاویر">
+          <figure>
+            <img alt="تخت‌جمشید (پرسپولیس)" src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Persepolis%2C_Iran_%284124840706%29.jpg" loading="lazy">
+            <figcaption>تخت‌جمشید | هخامنشی</figcaption>
+            <div class="credit">Diego Delso, CC BY-SA 4.0</div>
+          </figure>
+          <figure>
+            <img alt="نقش رستم" src="https://upload.wikimedia.org/wikipedia/commons/1/1a/Naqsh-e_Rostam%2C_Iran_%284101035639%29.jpg" loading="lazy">
+            <figcaption>نقش رستم | هخامنشی-ساسانی</figcaption>
+            <div class="credit">Diego Delso, CC BY-SA 4.0</div>
+          </figure>
+          <figure>
+            <img alt="طاق بستان" src="https://upload.wikimedia.org/wikipedia/commons/6/61/Taq-e_Bostan%2C_Kermanshah.jpg" loading="lazy">
+            <figcaption>طاق بستان | ساسانی</figcaption>
+            <div class="credit">Île-de-re, CC BY-SA 3.0</div>
+          </figure>
+          <figure>
+            <img alt="مسجد شیخ لطف‌الله" src="https://upload.wikimedia.org/wikipedia/commons/2/21/Sheikh_Lotfollah_Mosque%2C_Isfahan%2C_Iran.jpg" loading="lazy">
+            <figcaption>مسجد شیخ لطف‌الله | صفوی</figcaption>
+            <div class="credit">M. Adeli, CC BY-SA 4.0</div>
+          </figure>
+          <figure>
+            <img alt="کاخ گلستان" src="https://upload.wikimedia.org/wikipedia/commons/b/b5/Golestan_Palace%2C_Tehran_-_Mirror_Hall.jpg" loading="lazy">
+            <figcaption>کاخ گلستان | قاجار</figcaption>
+            <div class="credit">Pejman Parvaneh, CC BY-SA 4.0</div>
+          </figure>
+          <figure>
+            <img alt="ارگ بم" src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Bam_Citadel_Iran.jpg" loading="lazy">
+            <figcaption>ارگ بم | اسلامی</figcaption>
+            <div class="credit">Ninara, CC BY-SA 2.0</div>
+          </figure>
+          <figure>
+            <img alt="سامانه آبی شوشتر" src="https://upload.wikimedia.org/wikipedia/commons/f/f6/Shushtar_Historical_Hydraulic_System.jpg" loading="lazy">
+            <figcaption>سامانه آبی شوشتر | ساسانی-اسلامی</figcaption>
+            <div class="credit">Alireza Javaheri, CC BY-SA 4.0</div>
+          </figure>
+          <figure>
+            <img alt="گنبد سلطانیه" src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Dome_of_Soltaniyeh.jpg" loading="lazy">
+            <figcaption>گنبد سلطانیه | ایلخانی</figcaption>
+            <div class="credit">Fabienkhan, CC BY-SA 3.0</div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Glossary -->
+    <section id="glossary">
+      <div class="container">
+        <div class="section-header">
+          <h2>واژه‌نامهٔ کلیدی (جست‌وجو + پیوند متقاطع)</h2>
+          <div class="helper">تعاریف موجز برای مفاهیم تاریخی + لینک به بخش‌های مرتبط</div>
+        </div>
+        <div class="filters">
+          <input class="input" id="glossarySearch" type="search" placeholder="جست‌وجوی واژه…" aria-label="جست‌وجوی واژه" />
+        </div>
+        <div class="glossary" id="glossaryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Sources -->
+    <section id="sources">
+      <div class="container">
+        <div class="section-header">
+          <h2>منابع و کتاب‌شناسی نمادین</h2>
+          <div class="helper">قابل‌گسترش با داده‌های پژوهشی شما</div>
+        </div>
+        <div class="grid" id="sourcesGrid"></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <h2>دربارهٔ ما</h2>
+          <div class="helper">گروه برنامه‌نویسی آری ماند</div>
+        </div>
+        <div class="card">
+          <p><strong>گروه برنامه‌نویسی آری ماند:</strong> خلق تجربه‌های دیجیتال حرفه‌ای با هویت ایرانی و استاندارد جهانی.</p>
+          <ul>
+            <li><strong>طراحان:</strong> علیرضا آزادیان، محمد سعیدی، علیرضا مولایی‌فر</li>
+            <li><strong>دبیر:</strong> آقای وحید قوچیان</li>
+          </ul>
+          <p class="meta">این دانش‌نامه تک‌فایل برای نمایش کیفیت، ماژولار بودن و قابلیت توسعه ساخته شده است. آمادهٔ اتصال به API‌های محتوا و نقشهٔ حرفه‌ای.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="meta">دربارهٔ پروژه</div>
+        <p>قالب حرفه‌ای تک‌فایل با روایت‌های عمیق، تایم‌لاین، نمودارها، نقشهٔ SVG حرفه‌ای، واژه‌نامه، منابع و گالری واقعی. داده‌ها قابل‌جایگزینی با JSON/API.</p>
+      </div>
+      <div>
+        <div class="meta">سفارشی‌سازی سریع</div>
+        <ul>
+          <li><strong>رنگ‌ها:</strong> :root (—brand و —brand-2)</li>
+          <li><strong>رویدادها:</strong> DATA.events</li>
+          <li><strong>دوره‌ها:</strong> DATA.periods</li>
+          <li><strong>دودمان‌ها:</strong> DATA.dynasties</li>
+          <li><strong>واژه‌نامه:</strong> DATA.glossary</li>
+          <li><strong>منابع:</strong> DATA.sources</li>
+          <li><strong>نقشه:</strong> DATA.places</li>
+        </ul>
+      </div>
+      <div>
+        <div class="meta">عملکرد و دسترس‌پذیری</div>
+        <p>lazy-loading، ARIA، میانبرها، واکنش‌گرایی، حالت چاپ.</p>
+      </div>
+    </div>
+    <div class="container" style="margin-top:10px">
+      <div class="meta">© تاریخ ایران — نسخهٔ 3.0 | گروه برنامه‌نویسی آری ماند</div>
+    </div>
+  </footer>
+
+  <script>
+    // ======= DATA =======
+    const DATA = {
+      dynasties: [
+        { name:"ایلام", period:"باستان", start:-2700, end:-539, color:"#5aa1a3" },
+        { name:"ماد", period:"باستان", start:-700, end:-550, color:"#a3b55a" },
+        { name:"هخامنشی", period:"باستان", start:-550, end:-330, color:"#e8b75a" },
+        { name:"اشکانی", period:"باستان", start:-247, end:224, color:"#c38dd7" },
+        { name:"ساسانی", period:"میانه", start:224, end:651, color:"#6fa0e6" },
+        { name:"طاهری", period:"اسلامی", start:821, end:873, color:"#88c7b3" },
+        { name:"سامانی", period:"اسلامی", start:819, end:999, color:"#9ed5c1" },
+        { name:"سلجوقی", period:"اسلامی", start:1037, end:1194, color:"#6fc0a8" },
+        { name:"ایلخانی", period:"اسلامی", start:1256, end:1353, color:"#7aa0c8" },
+        { name:"صفوی", period:"اسلامی", start:1501, end:1736, color:"#7ac1a1" },
+        { name:"افشاری", period:"اسلامی", start:1736, end:1796, color:"#f1a09a" },
+        { name:"زند", period:"اسلامی", start:1751, end:1794, color:"#b5c7df" },
+        { name:"قاجار", period:"اسلامی", start:1794, end:1925, color:"#c9b48f" },
+        { name:"پهلوی", period:"معاصر", start:1925, end:1979, color:"#d8b27f" },
+        { name:"جمهوری اسلامی", period:"معاصر", start:1979, end:2025, color:"#e8b75a" },
+      ],
+      periods: [
+        { key:"ایلام", name:"ایلام", summary:"دولت‌های کهن خوزستان با تعامل عمیق با سومر/اکد؛ خط ایلامی، هنر بومی و سازمان سیاسی منطقه‌ای.", focus:"پیدایش دولت‌های محلی، ارتباطات بین‌النهرین، دین و هنر.", keywords:["بین‌النهرین","شوش","خط ایلامی","باستان‌شناسی"] },
+        { key:"ماد", name:"ماد", summary:"کنفدراسیون قبایل و گذار به پادشاهی در غرب ایران؛ زمینه‌ساز دولت‌های فراگیر.", focus:"تمرکز قدرت، روابط با آشور، ساختار پادشاهی.", keywords:["اکباتان","آشور","قبایل","دیپلماسی"] },
+        { key:"هخامنشی", name:"هخامنشی", summary:"ساتراپی، راه شاهی، کتیبه‌های چندزبانه، معماری صفه‌ای؛ دولت چندقومیتی با دیوان‌سالاری پیشرفته.", focus:"دیوان‌سالاری، ارتباطات، مشروعیت، هنر دربار.", keywords:["ساتراپی","راه شاهی","پرسپولیس","داریوش/کوروش"] },
+        { key:"اشکانی", name:"اشکانی", summary:"اشرافیت و سواره‌نظام کارآمد؛ تعادل با روم، پیوستار سکه و حقوق.", focus:"فئودالیسم، دیپلماسی، نظامی‌گری.", keywords:["پارت","روم","سواره‌نظام","سکه"] },
+        { key:"ساسانی", name:"ساسانی", summary:"پیوند دین-دولت، حقوق و هنر سنگ‌نگاره؛ شهرسازی و سازمان اداری منسجم.", focus:"دین-دولت، حقوق، هنر، دفاع مرزی.", keywords:["اردشیر","طاق بستان","زرتشتی","حقوق"] },
+        { key:"اسلامی میانه", name:"اسلامی میانه", summary:"بازآفرینی فرهنگی: فارسی، مدرسه‌سازی، دیوان‌سالاری و هنر شهری در طاهری/سامانی/سلجوقی/ایلخانی.", focus:"زبان/ادب، مدارس، دیوان‌سالاری، معماری.", keywords:["خراسان","نظامیه","سلطانیه","سلجوقی"] },
+        { key:"صفوی", name:"صفوی", summary:"تمرکز دولت، هویت مذهبی، معماری اصفهان، هنرهای صناعی و مالیهٔ منظم.", focus:"دولت-هویت، مالیه، معماری و صنایع.", keywords:["نقش‌جهان","شیخ لطف‌الله","کارگاه‌ها","سکه"] },
+        { key:"افشاری/زند", name:"افشاری و زند", summary:"گذار کوتاه با محوریت نظامی و تمرکز منطقه‌ای؛ بازآرایی قدرت.", focus:"نظامی‌گری، ثبات منطقه‌ای.", keywords:["نادرشاه","شیراز","فارس"] },
+        { key:"قاجار", name:"قاجار", summary:"مواجهه با مدرنیته؛ دیپلماسی، امتیازات، اصلاحات ناهموار و نهادهای نو.", focus:"دیپلماسی، اصلاحات، رسانه، قانون.", keywords:["تلگراف","روزنامه","امتیاز","مجلس"] },
+        { key:"پهلوی", name:"پهلوی", summary:"نوسازی زیرساخت، اداری و اقتصادی؛ دولت مدرن و شهرنشینی.", focus:"زیرساخت، صنعت، آموزش، رسانه.", keywords:["راه‌آهن","دانشگاه","صنعت","قانون"] },
+        { key:"جمهوری اسلامی", name:"جمهوری اسلامی", summary:"بازآرایی ساختار سیاسی؛ رسانه‌های نو، اقتصاد نفتی و توسعهٔ شهری.", focus:"حکمرانی، اقتصاد، رسانه، فناوری.", keywords:["نفت","رسانه","فناوری","شهرهای بزرگ"] },
+      ],
+      events: [
+        { id:1, year:-2700, title:"ایلام کهن", period:"باستان", dynasty:"ایلام", tag:"سیاسی-فرهنگی", desc:"ظهور دولت‌های ایلامی در خوزستان و تعامل با بین‌النهرین." },
+        { id:2, year:-700, title:"سامان‌یابی قدرت ماد", period:"باستان", dynasty:"ماد", tag:"سیاسی", desc:"کنفدراسیون قبایل و گذار به پادشاهی." },
+        { id:3, year:-550, title:"بنیان‌گذاری هخامنشیان", period:"باستان", dynasty:"هخامنشی", tag:"اداری-نظامی", desc:"کوروش بزرگ دولت فراسرزمینی با دیوان‌سالاری نوین بنا کرد." },
+        { id:4, year:-520, title:"سنگ‌نوشتهٔ بیستون", period:"باستان", dynasty:"هخامنشی", tag:"زبان-مشروعیت", desc:"روایت داریوش از شورش‌ها؛ سندی چندزبانه." },
+        { id:5, year:-247, title:"ظهور اشکانیان", period:"باستان", dynasty:"اشکانی", tag:"فئودالی-نظامی", desc:"اشرافیت، تیراندازی سواره و تعادل با روم." },
+        { id:6, year:224, title:"تأسیس ساسانیان", period:"میانه", dynasty:"ساسانی", tag:"دینی-سیاسی", desc:"پیوند دین و دولت، حقوق و هنر." },
+        { id:7, year:651, title:"تحول بزرگ اسلامی", period:"اسلامی", dynasty:"—", tag:"تمدنی", desc:"ادغام در جهان اسلام؛ زبان و علوم." },
+        { id:8, year:821, title:"طاهریان", period:"اسلامی", dynasty:"طاهری", tag:"اداری", desc:"شروع بازآفرینی ایرانی در قالب اسلامی." },
+        { id:9, year:819, title:"سامانیان و خیزش فارسی", period:"اسلامی", dynasty:"سامانی", tag:"فرهنگی", desc:"حمایت از فارسی، دانش و تاریخ‌نگاری." },
+        { id:10, year:1055, title:"سلجوقیان و نظم دیوانی", period:"اسلامی", dynasty:"سلجوقی", tag:"آموزشی", desc:"مدرسه‌نظامیه و دیوان‌سالاری." },
+        { id:11, year:1256, title:"ایلخانیان و بازسازی", period:"اسلامی", dynasty:"ایلخانی", tag:"سیاسی-فرهنگی", desc:"بازسازی و هنر معماری پس از مغول." },
+        { id:12, year:1501, title:"برآمدن صفویان", period:"اسلامی", dynasty:"صفوی", tag:"دولت-هویت", desc:"تمرکز قدرت و هویت مذهبی." },
+        { id:13, year:1794, title:"قاجاریه و مدرنیته", period:"اسلامی", dynasty:"قاجار", tag:"دیپلماسی-اصلاح", desc:"تعامل با اروپا و نهادهای نو." },
+        { id:14, year:1925, title:"پهلوی و نوسازی", period:"معاصر", dynasty:"پهلوی", tag:"زیرساخت-دولت", desc:"نوسازی اداری/اقتصادی." },
+        { id:15, year:1979, title:"انقلاب ۱۳۵۷", period:"معاصر", dynasty:"جمهوری اسلامی", tag:"سیاسی-اجتماعی", desc:"بازآرایی ساختار سیاسی." },
+      ],
+      culture: [
+        { title:"معماری", text:"از صفه‌های سنگی هخامنشی و طاق‌های ساسانی تا ایوان‌ها و کاشی‌های صفوی—تعامل سازه، زیباشناسی و آیین.", examples:["تخت‌جمشید","طاق بستان","مسجد شیخ لطف‌الله","گنبد سلطانیه"] },
+        { title:"ادب و زبان", text:"پارسیِ دری با تعامل با عربی سنت شعر، حکمت و تاریخ‌نگاری را به اوج رساند.", examples:["شاهنامه","بوستان/گلستان","حافظ","مثنوی"] },
+        { title:"هنرهای صناعی و دانش", text:"قالی، فلزکاری، میناکاری، سفال، خوشنویسی و نگارگری در کنار رصدخانه‌ها و ترجمهٔ علمی.", examples:["قالی کرمان","میناکاری اصفهان","سفال نیشابور","کاشی‌کاری"] }
+      ],
+      glossary: [
+        { term:"ساتراپی", def:"واحد اداری هخامنشی؛ ساتراپ مسئول مالیات و نظم.", link:"#dynasties" },
+        { term:"راه شاهی", def:"شبکهٔ جاده‌های راهبردی ارتباط اداری/نظامی.", link:"#timeline" },
+        { term:"دیوان‌سالاری", def:"ساختار اداری رسمی برای مدیریت منابع/قدرت.", link:"#periods" },
+        { term:"اشرافیت", def:"نظام مبتنی بر طبقات ممتاز.", link:"#periods" },
+        { term:"مدرسه‌نظامیه", def:"شبکهٔ مدارس سلجوقی.", link:"#sources" }
+      ],
+      sources: [
+        { title:"تاریخ ایران کمبریج (نمادین)", type:"کتاب", topic:"دودمان‌ها و ساختار سیاسی", link:"" },
+        { title:"پژوهش‌های معماری ایران (نمادین)", type:"مقاله", topic:"هنر و معماری", link:"" },
+        { title:"فرهنگ فارسی و تاریخ‌نگاری (نمادین)", type:"کتاب", topic:"ادب و زبان", link:"" }
+      ],
+      places: [
+        { name:"تهران", type:"سیاسی", x:430, y:200, info:"پایتخت معاصر؛ مرکز حکمرانی." },
+        { name:"اصفهان", type:"فرهنگی", x:520, y:240, info:"کانون هنر صفوی و معماری شهری." },
+        { name:"کرمانشاه (بیستون)", type:"میراث", x:300, y:220, info:"کتیبهٔ داریوش؛ میراث زبانی-سیاسی." },
+        { name:"شیراز (تخت‌جمشید)", type:"میراث", x:570, y:210, info:"پرسپولیس؛ معماری هخامنشی." },
+        { name:"تبریز", type:"سیاسی", x:470, y:180, info:"کانون سیاسی-تاریخی آذربایجان." },
+        { name:"مشهد", type:"فرهنگی", x:600, y:180, info:"پیوند مذهبی-فرهنگی خراسان." }
+      ]
+    };
+
+    // ======= Utilities =======
+    const $ = sel => document.querySelector(sel);
+    const el = (tag, props={}, ...children) => {
+      const node = document.createElement(tag);
+      Object.assign(node, props);
+      children.flat().forEach(c => {
+        if (typeof c === 'string') node.appendChild(document.createTextNode(c));
+        else if (c) node.appendChild(c);
+      });
+      return node;
+    };
+    const svg = (name, attrs={}, text) => {
+      const n = document.createElementNS("http://www.w3.org/2000/svg", name);
+      Object.entries(attrs).forEach(([k,v])=> n.setAttribute(k,v));
+      if (text) n.textContent = text; return n;
+    };
+    const normalize = str => (str||"").toString().trim().toLowerCase();
+
+    // ======= Theme + keyboard =======
+    const themeBtn = $("#themeBtn");
+    const applyTheme = () => {
+      const t = localStorage.getItem("theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+      themeBtn.textContent = t === "dark" ? "حالت روشن" : "حالت تیره";
+    };
+    themeBtn.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      const next = current === "dark" ? "light" : "dark";
+      localStorage.setItem("theme", next);
+      applyTheme();
+    });
+    applyTheme();
+    document.addEventListener("keydown", (e) => {
+      if (e.key.toLowerCase() === "t"){ themeBtn.click(); }
+      if (e.key === "/"){ e.preventDefault(); $("#globalSearch").focus(); }
+      if (["ArrowLeft","ArrowRight"].includes(e.key)){
+        const from = $("#fromYear"), to = $("#toYear");
+        const step = e.key === "ArrowRight" ? 25 : -25;
+        from.value = +from.value + step; to.value = +to.value + step; renderTimeline();
+      }
+    });
+
+    // ======= Global search (events + periods + glossary) =======
+    const globalSearch = $("#globalSearch");
+    const clearGlobal = $("#clearGlobal");
+    globalSearch.addEventListener("input", ()=> {
+      const q = normalize(globalSearch.value);
+      highlightCards("#timelineList .event, #periodGrid .card, #glossaryGrid .term", q);
+    });
+    clearGlobal.addEventListener("click", ()=> { globalSearch.value=""; highlightCards("#timelineList .event, #periodGrid .card, #glossaryGrid .term",""); });
+    function highlightCards(selector, q){
+      document.querySelectorAll(selector).forEach(n=>{
+        const text = normalize(n.textContent);
+        n.style.outline = q && text.includes(q) ? "2px solid var(--accent)" : "none";
+      });
+    }
+
+    // ======= Timeline =======
+    const searchInput = $("#searchInput");
+    const periodFilter = $("#periodFilter");
+    const dynastyFilter = $("#dynastyFilter");
+    const resetFilters = $("#resetFilters");
+    const timelineList = $("#timelineList");
+    const fromYear = $("#fromYear");
+    const toYear = $("#toYear");
+    const resetRange = $("#resetRange");
+
+    // Fill dynasty select
+    (function fillDynasty(){
+      const unique = [...new Set(DATA.dynasties.map(d=>d.name))];
+      unique.forEach(n=> dynastyFilter.appendChild(el("option", {}, n)));
+    })();
+
+    [fromYear, toYear].forEach(r => r.addEventListener("input", renderTimeline));
+    resetRange.addEventListener("click", () => { fromYear.value = -3000; toYear.value = 2025; renderTimeline(); });
+    function eventMatch(ev){
+      const q = normalize(searchInput.value);
+      const p = periodFilter.value;
+      const d = dynastyFilter.value;
+      const text = normalize(`${ev.title} ${ev.desc} ${ev.tag} ${ev.dynasty} ${ev.year}`);
+      const passQ = q ? text.includes(q) : true;
+      const passP = p ? (ev.period === p) : true;
+      const passD = d ? (ev.dynasty === d) : true;
+      return passQ && passP && passD;
+    }
+    resetFilters.addEventListener("click", () => {
+      searchInput.value = ""; periodFilter.value = ""; dynastyFilter.value = "";
+      fromYear.value = -3000; toYear.value = 2025; renderTimeline();
+    });
+    [searchInput, periodFilter, dynastyFilter].forEach(i => i.addEventListener("input", renderTimeline));
+
+    function renderTimeline(){
+      timelineList.innerHTML = "";
+      let from = +fromYear.value, to = +toYear.value;
+      if (from > to){ const tmp = from; from = to; to = tmp; }
+      const items = DATA.events.slice().sort((a,b) => a.year - b.year)
+        .filter(ev => ev.year >= from && ev.year <= to).filter(eventMatch);
+
+      if (!items.length){
+        timelineList.appendChild(el("div", {className:"meta", role:"status"}, "نتیجه‌ای یافت نشد."));
+        return;
+      }
+      items.forEach(ev => {
+        const yearLabel = ev.year < 0 ? `${Math.abs(ev.year)} پ.م` : `${ev.year} م`;
+        timelineList.append(
+          el("div", {className:"tick", "aria-hidden":"true"}, yearLabel),
+          el("div", {className:"event", role:"listitem", tabIndex:0},
+            el("strong", {}, ev.title),
+            el("div", {className:"meta"}, `${yearLabel} — ${ev.period} | ${ev.dynasty} | ${ev.tag}`),
+            el("p", {}, ev.desc)
+          )
+        );
+      });
+    }
+
+    // ======= Periods =======
+    const periodGrid = $("#periodGrid");
+    function renderPeriods(){
+      periodGrid.innerHTML = "";
+      DATA.periods.forEach(p => {
+        const kw = el("div", {className:"meta"}, "کلیدواژه‌ها: " + p.keywords.join("، "));
+        periodGrid.appendChild(
+          el("article", {className:"card", tabIndex:0},
+            el("h3", {}, p.name),
+            el("div", {className:"pill"}, p.focus),
+            el("p", {}, p.summary),
+            kw
+          )
+        );
+      });
+    }
+
+    // ======= Dynasties chart =======
+    const dynastyChart = $("#dynastyChart");
+    function renderDynastyChart(){
+      const W = 1200, H = 340; dynastyChart.setAttribute("viewBox", `0 0 ${W} ${H}`); dynastyChart.innerHTML="";
+      const minYear = -3000, maxYear = 2025;
+      const mapX = y => ( (y - minYear) / (maxYear - minYear) ) * (W - 100) + 50;
+
+      dynastyChart.appendChild(svg("line",{x1:50,y1:70,x2:W-50,y2:70,stroke:"#667","stroke-width":1.5}));
+      const ticks = [-2500,-1500,-500,500,1500];
+      ticks.forEach(t=>{
+        const x = mapX(t);
+        dynastyChart.appendChild(svg("line",{x1:x,y1:65,x2:x,y2:75,stroke:"#667"}));
+        dynastyChart.appendChild(svg("text",{x:x-18,y:56,fill:"#9aa3b5","font-size":"12"}, (t<0? Math.abs(t)+" پ.م": t+" م")));
+      });
+
+      DATA.dynasties.forEach((d,i)=>{
+        const x1 = mapX(d.start), x2 = mapX(d.end), y = 100 + i*14;
+        dynastyChart.appendChild(svg("rect",{x:x1,y:y,width:Math.max(6,x2-x1),height:10,rx:6,fill:d.color}));
+        dynastyChart.appendChild(svg("text",{x:x1+6,y:y-2,fill:"#e8ecf6","font-size":"11"}, d.name));
+      });
+    }
+
+    // ======= Stats =======
+    const lengthChart = $("#lengthChart");
+    const focusChart = $("#focusChart");
+    function renderLengthChart(){
+      const W=800,H=300; lengthChart.setAttribute("viewBox",`0 0 ${W} ${H}`); lengthChart.innerHTML="";
+      const lengths = DATA.dynasties.map(d=>({name:d.name,len:(d.end - d.start)}));
+      const maxLen = Math.max(...lengths.map(l=>l.len));
+      const barW = (W-100)/lengths.length;
+      lengths.forEach((l, i)=>{
+        const h = (l.len/maxLen)*(H-80);
+        const x = 50 + i*barW, y = H-40 - h;
+        lengthChart.appendChild(svg("rect",{x, y, width:barW-6, height:h, fill:"#2fc2a5", rx:6}));
+        lengthChart.appendChild(svg("text",{x:x+4,y:H-20,fill:"#9aa3b5","font-size":"11"}, l.name));
+      });
+      lengthChart.appendChild(svg("text",{x:50,y:24,fill:"#e8ecf6","font-size":"12"},"طول (سال) — نمادین"));
+    }
+    function renderFocusChart(){
+      const W=800,H=300; focusChart.setAttribute("viewBox",`0 0 ${W} ${H}`); focusChart.innerHTML="";
+      const focus = [
+        {name:"ایلام", cultural:60, political:40},
+        {name:"ماد", cultural:40, political:60},
+        {name:"هخامنشی", cultural:55, political:75},
+        {name:"اشکانی", cultural:50, political:65},
+        {name:"ساسانی", cultural:70, political:80},
+        {name:"اسلامی میانه", cultural:85, political:60},
+        {name:"صفوی", cultural:90, political:75},
+        {name:"افشاری/زند", cultural:55, political:70},
+        {name:"قاجار", cultural:70, political:60},
+        {name:"پهلوی", cultural:65, political:80},
+        {name:"جمهوری اسلامی", cultural:70, political:75},
+      ];
+      const step = (W-120)/focus.length;
+      focus.forEach((f,i)=>{
+        const x = 60 + i*step;
+        const yc = H-40 - (f.cultural/100)*(H-100);
+        const yp = H-40 - (f.political/100)*(H-100);
+        focusChart.appendChild(svg("circle",{cx:x, cy:yc, r:5, fill:"#2fc2a5"}));
+        focusChart.appendChild(svg("rect",{x:x-5, y:yp-5, width:10, height:10, fill:"#e8b75a", rx:2}));
+        focusChart.appendChild(svg("text",{x:x-18,y:H-20,fill:"#9aa3b5","font-size":"11"}, f.name));
+      });
+      focusChart.appendChild(svg("text",{x:60,y:24,fill:"#e8ecf6","font-size":"12"},"تمرکز فرهنگی (●) / سیاسی (■) — نمادین"));
+    }
+
+    // ======= Culture =======
+    const cultureGrid = $("#cultureGrid");
+    function renderCulture(){
+      cultureGrid.innerHTML = "";
+      DATA.culture.forEach(c => {
+        const ex = el("div", {className:"meta"}, "نمونه‌ها: " + c.examples.join("، "));
+        cultureGrid.appendChild(
+          el("article", {className:"card", tabIndex:0},
+            el("h3", {}, c.title),
+            el("p", {}, c.text),
+            ex
+          )
+        );
+      });
+    }
+
+    // ======= Glossary =======
+    const glossaryGrid = $("#glossaryGrid");
+    const glossarySearch = $("#glossarySearch");
+    function renderGlossary(){
+      glossaryGrid.innerHTML = "";
+      const q = normalize(glossarySearch.value);
+      DATA.glossary.filter(g=> q ? normalize(g.term).includes(q) || normalize(g.def).includes(q) : true)
+        .forEach(g=>{
+          glossaryGrid.appendChild(
+            el("div",{className:"term"},
+              el("strong",{}, g.term),
+              el("p",{}, g.def),
+              el("a",{href:g.link, className:"meta"},"بخش مرتبط")
+            )
+          );
+        });
+    }
+    glossarySearch.addEventListener("input", renderGlossary);
+
+    // ======= Sources =======
+    const sourcesGrid = $("#sourcesGrid");
+    function renderSources(){
+      sourcesGrid.innerHTML = "";
+      DATA.sources.forEach(s=>{
+        sourcesGrid.appendChild(
+          el("article",{className:"card"},
+            el("h3",{}, s.title),
+            el("div",{className:"meta"}, `نوع: ${s.type} — موضوع: ${s.topic}`),
+            s.link ? el("a",{href:s.link}, "لینک") : el("div",{className:"meta"},"نمادین")
+          )
+        );
+      });
+    }
+
+    // ======= Map (Pro SVG: pan/zoom + clustering + layers) =======
+    const iranMap = $("#iranMap");
+    const markersGroup = $("#markers");
+    const mapWrap = $("#mapWrap");
+    const tooltip = $("#tooltip");
+    const mapFilter = $("#mapFilter");
+    const mapSearch = $("#mapSearch");
+    const resetMap = $("#resetMap");
+    const layerPolitical = $("#layerPolitical");
+    const layerCultural = $("#layerCultural");
+    const layerHeritage = $("#layerHeritage");
+
+    let view = { x:0, y:0, k:1 }; // simple pan/zoom state
+    let isPanning=false, panStart=null;
+
+    iranMap.addEventListener("wheel", e=>{
+      e.preventDefault();
+      const factor = e.deltaY > 0 ? 0.9 : 1.1;
+      const rect = iranMap.getBoundingClientRect();
+      const px = (e.clientX - rect.left)/rect.width * 800;
+      const py = (e.clientY - rect.top)/rect.height * 400;
+      zoomTo(px, py, factor);
+    }, {passive:false});
+
+    iranMap.addEventListener("mousedown", e=>{
+      isPanning = true; panStart = { x:e.clientX, y:e.clientY, vx:view.x, vy:view.y };
+    });
+    window.addEventListener("mousemove", e=>{
+      if(!isPanning) return;
+      const dx = (e.clientX - panStart.x)/view.k;
+      const dy = (e.clientY - panStart.y)/view.k;
+      view.x = panStart.vx - dx;
+      view.y = panStart.vy - dy;
+      applyView();
+    });
+    window.addEventListener("mouseup", ()=> isPanning=false);
+
+    function zoomTo(cx, cy, factor){
+      const k2 = Math.min(6, Math.max(0.6, view.k * factor));
+      view.x = cx - (cx - view.x) * (k2/view.k);
+      view.y = cy - (cy - view.y) * (k2/view.k);
+      view.k = k2;
+      applyView();
+    }
+    function applyView(){
+      $("#scene").setAttribute("transform", `translate(${view.x},${view.y}) scale(${view.k})`);
+      renderMap(); // re-cluster under new scale
+    }
+
+    function renderMap(){
+      markersGroup.innerHTML = "";
+      const q = normalize(mapSearch.value);
+      const t = mapFilter.value;
+      const activeTypes = new Set([
+        layerPolitical.checked ? "سیاسی" : null,
+        layerCultural.checked ? "فرهنگی" : null,
+        layerHeritage.checked ? "میراث" : null
+      ].filter(Boolean));
+
+      const items = DATA.places.filter(p=> (activeTypes.has(p.type)) && (t? p.type===t : true) && (q? normalize(p.name).includes(q) : true));
+
+      // grid-based clustering (scale-aware)
+      const cell = 24 / view.k; // cluster cell size relative to zoom
+      const buckets = new Map();
+      items.forEach(p=>{
+        const gx = Math.floor(p.x / cell), gy = Math.floor(p.y / cell);
+        const key = gx + "," + gy;
+        const arr = buckets.get(key) || [];
+        arr.push(p);
+        buckets.set(key, arr);
+      });
+
+      buckets.forEach((arr, key)=>{
+        const cx = avg(arr.map(a=>a.x));
+        const cy = avg(arr.map(a=>a.y));
+        const type = arr.length>1 ? "cluster" : arr[0].type;
+        const color = type==="cluster" ? "#8888ff" : (arr[0].type==="سیاسی" ? "#e8b75a" : arr[0].type==="فرهنگی" ? "#2fc2a5" : "#e07272");
+        const r = type==="cluster" ? 8 + Math.min(12, arr.length) : 6;
+        const m = svg("circle",{cx, cy, r, fill:color, class:"marker"});
+        m.addEventListener("mouseenter", (e)=> showTip(e, arr));
+        m.addEventListener("mouseleave", hideTip);
+        m.addEventListener("click", ()=> {
+          if(type==="cluster"){ zoomTo(cx, cy, 1.4); }
+        });
+        markersGroup.appendChild(m);
+      });
+    }
+    function avg(a){ return a.reduce((s,x)=>s+x,0)/a.length; }
+    function showTip(e, arr){
+      const names = arr.map(a=> a.name).join("، ");
+      const info = arr.length===1 ? arr[0].info : `${arr.length} مکان نزدیک`;
+      tooltip.textContent = `${names} — ${info}`;
+      const rect = iranMap.getBoundingClientRect();
+      const pt = e.target;
+      const cx = +pt.getAttribute("cx"), cy = +pt.getAttribute("cy");
+      // project to screen
+      const m = iranMap.getScreenCTM().inverse();
+      const p = iranMap.createSVGPoint(); p.x = cx; p.y = cy;
+      const sp = p.matrixTransform(iranMap.getScreenCTM());
+      tooltip.style.left = (sp.x - rect.left) + "px";
+      tooltip.style.top = (sp.y - rect.top) + "px";
+      tooltip.style.display = "block";
+    }
+    function hideTip(){ tooltip.style.display = "none"; }
+
+    [mapFilter, mapSearch, layerPolitical, layerCultural, layerHeritage].forEach(c=> c.addEventListener("input", renderMap));
+    resetMap.addEventListener("click", ()=> { mapFilter.value=""; mapSearch.value=""; layerPolitical.checked=true; layerCultural.checked=true; layerHeritage.checked=true; view={x:0,y:0,k:1}; applyView(); });
+
+    // ======= Init =======
+    function renderAll(){
+      renderTimeline(); renderPeriods(); renderDynastyChart(); renderLengthChart(); renderFocusChart(); renderCulture(); renderGlossary(); renderSources(); applyView();
+    }
+    renderAll();
+  </script>
+</body>
+</html>
